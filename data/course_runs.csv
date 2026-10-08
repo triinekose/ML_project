@@ -1,0 +1,9 @@
+course_run_id,course_start_date,course_end_date,delivery_mode,student_count,teacher_count,homework_count,grade_data_status,notes
+TCS_2019,2019-02-11,2019-06-30,in_person,114,7,12,available,Nothing streamed
+TCS_2020,2020-02-10,2020-06-28,remote,102,6,12,unavailable,First five weeks in person then remote
+TCS_2021,2021-02-08,2021-06-27,remote,142,7,12,available,All studies remote
+TCS_2022,2022-02-07,2022-06-26,hybrid,83,9,12,available,Lectures and labs streamed
+TCS_2023,2023-02-06,2023-06-25,hybrid,106,8,12,available,Lectures and labs streamed
+TCS_2024,2024-02-12,2024-06-30,hybrid,119,8,12,available,Lectures and labs streamed
+TCS_2025,2025-02-10,2025-06-29,in_person,137,6,11,available,Lectures streamed
+TCS_2026,2026-02-09,2026-06-28,in_person,142,6,11,available,Lectures streamed

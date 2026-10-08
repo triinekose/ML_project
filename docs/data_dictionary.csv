@@ -1,0 +1,65 @@
+file_name,column_name,data_type,value_requirement,description,constraints
+data/course_runs.csv,course_run_id,string,required,Stable annual course-run identifier.,
+data/course_runs.csv,course_start_date,date,required,First scheduled date of the annual course run.,
+data/course_runs.csv,course_end_date,date,required,Final scheduled date of the annual course run.,
+data/course_runs.csv,delivery_mode,string,required,Primary delivery mode for the annual course run.,"Allowed values: in_person, remote, hybrid, other."
+data/course_runs.csv,student_count,integer,required,Number of registered students in the annual grades table.,Minimum allowed value: 0.
+data/course_runs.csv,teacher_count,integer,required,Number of teachers in the annual course run.,Minimum allowed value: 1.
+data/course_runs.csv,homework_count,integer,required,Number of distinct homeworks given during the annual course run.,Minimum allowed value: 0.
+data/course_runs.csv,grade_data_status,string,required,Availability of official annual grade data.,"Allowed values: available, unavailable."
+data/course_runs.csv,notes,string,optional,Non-personal contextual note about the annual course run.,
+data/YYYY/calendar.csv,course_run_id,string,required,Stable annual course-run identifier.,
+data/YYYY/calendar.csv,activity_type,string,required,Controlled category of the scheduled course activity.,"Allowed values: lecture, lab, homework, midterm_exam, final_exam, other."
+data/YYYY/calendar.csv,activity_name,string,required,Stable non-personal name of the scheduled course activity.,
+data/YYYY/calendar.csv,start_time,timestamp[Europe/Tallinn],optional,Start of an interval activity in Europe/Tallinn time.,
+data/YYYY/calendar.csv,end_time,timestamp[Europe/Tallinn],required,End of an interval activity or time of a point deadline in Europe/Tallinn time.,
+data/YYYY/grades.csv,course_run_id,string,required,Stable annual course-run identifier.,
+data/YYYY/grades.csv,actor_id,string,required,Student identifier.,
+data/YYYY/grades.csv,homework_01_eng,decimal,optional,Score from Homework 01 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_01_est,decimal,optional,Score from Homework 01 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_02_eng,decimal,optional,Score from Homework 02 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_02_est,decimal,optional,Score from Homework 02 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_03_eng,decimal,optional,Score from Homework 03 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_03_est,decimal,optional,Score from Homework 03 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_04_eng,decimal,optional,Score from Homework 04 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_04_est,decimal,optional,Score from Homework 04 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_05_eng,decimal,optional,Score from Homework 05 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_05_est,decimal,optional,Score from Homework 05 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_06_eng,decimal,optional,Score from Homework 06 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_06_est,decimal,optional,Score from Homework 06 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_07_eng,decimal,optional,Score from Homework 07 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_07_est,decimal,optional,Score from Homework 07 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_08_eng,decimal,optional,Score from Homework 08 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_08_est,decimal,optional,Score from Homework 08 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_09_eng,decimal,optional,Score from Homework 09 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_09_est,decimal,optional,Score from Homework 09 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_10_eng,decimal,optional,Score from Homework 10 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_10_est,decimal,optional,Score from Homework 10 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_11_eng,decimal,optional,Score from Homework 11 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_11_est,decimal,optional,Score from Homework 11 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_12_eng,decimal,optional,Score from Homework 12 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,homework_12_est,decimal,optional,Score from Homework 12 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,midterm_attempt_1_eng,decimal,optional,Score from midterm exam attempt 1 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,midterm_attempt_1_est,decimal,optional,Score from midterm exam attempt 1 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,midterm_attempt_2_eng,decimal,optional,Score from midterm exam attempt 2 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,midterm_attempt_2_est,decimal,optional,Score from midterm exam attempt 2 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,midterm_attempt_3_eng,decimal,optional,Score from midterm exam attempt 3 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,midterm_attempt_3_est,decimal,optional,Score from midterm exam attempt 3 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,final_exam_attempt_1_eng,decimal,optional,Score from final exam attempt 1 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,final_exam_attempt_1_est,decimal,optional,Score from final exam attempt 1 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,final_exam_attempt_2_eng,decimal,optional,Score from final exam attempt 2 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,final_exam_attempt_2_est,decimal,optional,Score from final exam attempt 2 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,final_exam_attempt_3_eng,decimal,optional,Score from final exam attempt 3 (English version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,final_exam_attempt_3_est,decimal,optional,Score from final exam attempt 3 (Estonian version).,Allowed range: 0 to 130.
+data/YYYY/grades.csv,bonus,integer,optional,Score from bonus tasks.,Allowed range: 0 to 3.
+data/YYYY/grades.csv,course_numeric_grade,decimal,optional,Final numeric score in the course.,Allowed range: 0 to 120.
+data/YYYY/grades.csv,course_letter_grade,letter,optional,Final letter grade in the course.,"Allowed values: A, B, C, D, E, F."
+data/YYYY/events.parquet,course_run_id,string,required,Stable annual course-run identifier.,
+data/YYYY/events.parquet,event_id,string,required,Stable consecutive event identifier.,
+data/YYYY/events.parquet,event_time,timestamp[Europe/Tallinn],required,Time of occurrence of the event.,
+data/YYYY/events.parquet,actor_id,string,required,ID of the participant who produced the event.,
+data/YYYY/events.parquet,affected_actor_id,string,optional,ID of the participant who was affected by the event.,
+data/YYYY/events.parquet,event_context,string,optional,Context of the event.,
+data/YYYY/events.parquet,component,string,required,Component where the event occurred.,
+data/YYYY/events.parquet,event_name,string,required,Name of the event.,
+data/YYYY/events.parquet,origin,string,required,Origin of the event.,
