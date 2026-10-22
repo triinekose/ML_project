@@ -1,0 +1,25 @@
+# --- Data (partner dataset, never commit) ---
+data/
+clean/
+*.csv
+*.zip
+
+# --- Jupyter / Colab ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# --- Secrets / local config ---
+.env
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
