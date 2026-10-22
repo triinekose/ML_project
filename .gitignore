@@ -1,7 +1,6 @@
 # --- Data (partner dataset, never commit) ---
 data/
 clean/
-*.parquet
 *.csv
 *.zip
 
