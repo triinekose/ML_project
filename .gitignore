@@ -1,9 +1,3 @@
-# --- Data (partner dataset, never commit) ---
-data/
-clean/
-*.csv
-*.zip
-
 # --- Jupyter / Colab ---
 .ipynb_checkpoints/
 */.ipynb_checkpoints/
