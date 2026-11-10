@@ -1,0 +1,68 @@
+"""Shared setup for the RQ2 supervised models (steps 5-6).
+
+Every model notebook imports its data, feature sets, year splits and evaluation from here,
+so that all models are trained and tested in exactly the same way.
+"""
+from pathlib import Path
+
+import pandas as pd
+from sklearn.metrics import accuracy_score, f1_score
+
+DATA_DIR = Path(__file__).resolve().parent / "data"
+TARGET = "course_letter_grade"
+
+# Feature sets from the team plan: A = Moodle activity ranks, B = homework, C = both
+FEATURES_A = [
+    "n_events_rank", "active_days_rank", "active_weeks_rank",
+    "n_forum_rank", "n_grades_rank", "n_homework_rank", "n_materials_rank",
+    "n_navigation_rank", "n_other_rank", "n_recordings_rank", "n_events_last2w_rank",
+]
+FEATURES_B = ["mean_homework_score", "homework_submissions"]
+FEATURE_SETS = {"A": FEATURES_A, "B": FEATURES_B, "C": FEATURES_A + FEATURES_B}
+
+# year splits: each item is one fit, (training years, test years)
+# 2026 is the final holdout and is not part of these experiments
+PRE_2023 = [2019, 2021, 2022]
+EXPERIMENTS = {
+    # experiment 1: train once, evaluate the same model on each later year
+    "fixed": [(PRE_2023, [2023, 2024, 2025])],
+    # experiment 2: a new model for every test year, trained on all earlier years
+    "walk_forward": [
+        (PRE_2023, [2023]),
+        (PRE_2023 + [2023], [2024]),
+        (PRE_2023 + [2023, 2024], [2025]),
+    ],
+}
+
+
+def load_model_data():
+    # shared model dataset produced by 04b_model_dataset.ipynb
+    return pd.read_parquet(DATA_DIR / "model_data.parquet")
+
+
+def run_experiment(model, features, experiment, model_data):
+    # fit the model on each training split and evaluate it on the split's test years
+    # returns one row of metrics per test year and one row per student prediction
+    metrics, predictions = [], []
+    for train_years, test_years in EXPERIMENTS[experiment]:
+        train = model_data[model_data["year"].isin(train_years)]
+        model.fit(train[features], train[TARGET])
+
+        for year in test_years:
+            test = model_data[model_data["year"] == year]
+            pred = model.predict(test[features])
+            metrics.append({
+                "experiment": experiment,
+                "test_year": year,
+                "n_test": len(test),
+                "accuracy": accuracy_score(test[TARGET], pred),
+                "macro_f1": f1_score(test[TARGET], pred, average="macro", zero_division=0),
+            })
+            predictions.append(pd.DataFrame({
+                "experiment": experiment,
+                "test_year": year,
+                "actor_id": test["actor_id"].values,
+                "true": test[TARGET].values,
+                "pred": pred,
+            }))
+    return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True)
