@@ -6,10 +6,29 @@ so that all models are trained and tested in exactly the same way.
 from pathlib import Path
 
 import pandas as pd
-from sklearn.metrics import accuracy_score, f1_score
-
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score,
+)
 DATA_DIR = Path(__file__).resolve().parent / "data"
 TARGET = "course_letter_grade"
+
+# Targets for different prediction tasks
+REGRESSION_TARGET = "course_numeric_grade"
+CLASSIFICATION_TARGET = "course_letter_grade"
+
+# Three non-overlapping grade categories
+GRADE_GROUPS = {
+    "A": "AB",
+    "B": "AB",
+    "C": "CD",
+    "D": "CD",
+    "E": "EF",
+    "F": "EF",
+}
 
 # Feature sets from the team plan: A = Moodle activity ranks, B = homework, C = both
 FEATURES_A = [
@@ -65,4 +84,72 @@ def run_experiment(model, features, experiment, model_data):
                 "true": test[TARGET].values,
                 "pred": pred,
             }))
+    return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True)
+
+def run_regression_experiment(model, features, experiment, model_data):
+    """Evaluate numeric final grade predictions using shared year splits."""
+    metrics, predictions = [], []
+
+    for train_years, test_years in EXPERIMENTS[experiment]:
+        train = model_data[model_data["year"].isin(train_years)]
+
+        model.fit(train[features], train[REGRESSION_TARGET])
+
+        for year in test_years:
+            test = model_data[model_data["year"] == year]
+            pred = model.predict(test[features])
+            true = test[REGRESSION_TARGET]
+
+            metrics.append({
+                "experiment": experiment,
+                "test_year": year,
+                "n_test": len(test),
+                "mae": mean_absolute_error(true, pred),
+                "rmse": mean_squared_error(true, pred) ** 0.5,
+                "r2": r2_score(true, pred),
+            })
+
+            predictions.append(pd.DataFrame({
+                "experiment": experiment,
+                "test_year": year,
+                "actor_id": test["actor_id"].values,
+                "true": true.values,
+                "pred": pred,
+            }))
+
+    return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True)
+
+def run_group_classification_experiment(model, features, experiment, model_data):
+    """Predict AB, CD or EF using the shared year splits."""
+    metrics, predictions = [], []
+
+    for train_years, test_years in EXPERIMENTS[experiment]:
+        train = model_data[model_data["year"].isin(train_years)]
+        train_target = train[CLASSIFICATION_TARGET].map(GRADE_GROUPS)
+
+        model.fit(train[features], train_target)
+
+        for year in test_years:
+            test = model_data[model_data["year"] == year]
+            true = test[CLASSIFICATION_TARGET].map(GRADE_GROUPS)
+            pred = model.predict(test[features])
+
+            metrics.append({
+                "experiment": experiment,
+                "test_year": year,
+                "n_test": len(test),
+                "accuracy": accuracy_score(true, pred),
+                "macro_f1": f1_score(
+                    true, pred, average="macro", zero_division=0
+                ),
+            })
+
+            predictions.append(pd.DataFrame({
+                "experiment": experiment,
+                "test_year": year,
+                "actor_id": test["actor_id"].values,
+                "true": true.values,
+                "pred": pred,
+            }))
+
     return pd.DataFrame(metrics), pd.concat(predictions, ignore_index=True)
