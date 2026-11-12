@@ -30,14 +30,18 @@ GRADE_GROUPS = {
     "F": "EF",
 }
 
-# Feature sets from the team plan: A = Moodle activity ranks, B = homework, C = both
+# Feature sets from the team plan (set A / B / C in the plan document)
 FEATURES_A = [
     "n_events_rank", "active_days_rank", "active_weeks_rank",
     "n_forum_rank", "n_grades_rank", "n_homework_rank", "n_materials_rank",
     "n_navigation_rank", "n_other_rank", "n_recordings_rank", "n_events_last2w_rank",
 ]
 FEATURES_B = ["mean_homework_score", "homework_submissions"]
-FEATURE_SETS = {"A": FEATURES_A, "B": FEATURES_B, "C": FEATURES_A + FEATURES_B}
+FEATURE_SETS = {
+    "activity": FEATURES_A,                         # 11 Moodle activity ranks
+    "homework": FEATURES_B,                         # mean homework score + number of submissions
+    "activity_homework": FEATURES_A + FEATURES_B,   # both
+}
 
 # year splits: each item is one fit, (training years, test years)
 # 2026 is the final holdout and is not part of these experiments
