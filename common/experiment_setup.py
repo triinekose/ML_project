@@ -1,4 +1,4 @@
-"""Shared setup for the RQ2 supervised models (steps 5-6).
+"""Shared setup for the supervised models in RQ2 and RQ3.
 
 Every model notebook imports its data, feature sets, year splits and evaluation from here,
 so that all models are trained and tested in exactly the same way.
@@ -13,7 +13,8 @@ from sklearn.metrics import (
     mean_squared_error,
     r2_score,
 )
-DATA_DIR = Path(__file__).resolve().parent / "data"
+# the model dataset and the RQ2 results stay in RQ2/data
+DATA_DIR = Path(__file__).resolve().parent.parent / "RQ2" / "data"
 TARGET = "course_letter_grade"
 
 # Targets for different prediction tasks
@@ -57,6 +58,25 @@ EXPERIMENTS = {
     ],
 }
 
+# RQ3 step 4: a new model for every test year, trained only on the most recent years
+# kept apart from EXPERIMENTS, because the RQ2 notebooks loop over EXPERIMENTS
+# 2020 has no grades, so the window skips it
+WINDOW_EXPERIMENTS = {
+    "last_2_years": [
+        ([2021, 2022], [2023]),
+        ([2022, 2023], [2024]),
+        ([2023, 2024], [2025]),
+    ],
+    "last_3_years": [
+        ([2019, 2021, 2022], [2023]),
+        ([2021, 2022, 2023], [2024]),
+        ([2022, 2023, 2024], [2025]),
+    ],
+}
+
+# the run functions accept the name of any experiment above
+ALL_EXPERIMENTS = {**EXPERIMENTS, **WINDOW_EXPERIMENTS}
+
 
 def load_model_data():
     # shared model dataset produced by 04b_model_dataset.ipynb
@@ -67,7 +87,7 @@ def run_experiment(model, features, experiment, model_data):
     # fit the model on each training split and evaluate it on the split's test years
     # returns one row of metrics per test year and one row per student prediction
     metrics, predictions = [], []
-    for train_years, test_years in EXPERIMENTS[experiment]:
+    for train_years, test_years in ALL_EXPERIMENTS[experiment]:
         train = model_data[model_data["year"].isin(train_years)]
         model.fit(train[features], train[TARGET])
 
@@ -94,7 +114,7 @@ def run_regression_experiment(model, features, experiment, model_data):
     """Evaluate numeric final grade predictions using shared year splits."""
     metrics, predictions = [], []
 
-    for train_years, test_years in EXPERIMENTS[experiment]:
+    for train_years, test_years in ALL_EXPERIMENTS[experiment]:
         train = model_data[model_data["year"].isin(train_years)]
 
         model.fit(train[features], train[REGRESSION_TARGET])
@@ -127,7 +147,7 @@ def run_group_classification_experiment(model, features, experiment, model_data)
     """Predict AB, CD or EF using the shared year splits."""
     metrics, predictions = [], []
 
-    for train_years, test_years in EXPERIMENTS[experiment]:
+    for train_years, test_years in ALL_EXPERIMENTS[experiment]:
         train = model_data[model_data["year"].isin(train_years)]
         train_target = train[CLASSIFICATION_TARGET].map(GRADE_GROUPS)
 
