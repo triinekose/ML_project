@@ -1,4 +1,4 @@
-"""Shared setup for the RQ2 supervised models (steps 5-6).
+"""Shared setup for the supervised models in RQ2 and RQ3.
 
 Every model notebook imports its data, feature sets, year splits and evaluation from here,
 so that all models are trained and tested in exactly the same way.
@@ -13,7 +13,8 @@ from sklearn.metrics import (
     mean_squared_error,
     r2_score,
 )
-DATA_DIR = Path(__file__).resolve().parent / "data"
+# the model dataset and the RQ2 results stay in RQ2/data
+DATA_DIR = Path(__file__).resolve().parent.parent / "RQ2" / "data"
 TARGET = "course_letter_grade"
 
 # Targets for different prediction tasks
