@@ -6,11 +6,7 @@ import sys
 
 import pandas as pd
 
-# Reuse the original RQ2 feature definitions
-RQ2_DIR = Path(__file__).resolve().parent.parent / "RQ2"
-sys.path.insert(0, str(RQ2_DIR))
-
-from experiment_setup import FEATURE_SETS
+from common.experiment_setup import FEATURE_SETS
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
