@@ -93,4 +93,5 @@ The three cleaning notebooks are independent of each other and only read the raw
 
 - **2026 is the final test year.** Models and settings are chosen on 2023–2025 only. 2026 is used once, in
   `09`, `11`, `12` and in the final sections of `RQ3/04_mitigation` and `RQ3/05_midterm_experiments`.
-- **Slow notebooks.** `06_random_forest` and `05_midterm_experiments` train many models and take several minutes.
+- **Running time.** The whole project runs in about 5 minutes; most of it is the parameter search in
+  `06_random_forest` (about 3 minutes).
