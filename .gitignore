@@ -1,6 +1,7 @@
 # --- Jupyter / Colab ---
 .ipynb_checkpoints/
 */.ipynb_checkpoints/
+RQ*/data
 
 # --- Python ---
 __pycache__/
