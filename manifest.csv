@@ -1,5 +1,5 @@
 course_run_id,file_type,path,row_count,notes
-,markdown,README.md,,
+,markdown,data/README.md,,
 TCS_2019,csv,data/2019/calendar.csv,108,
 TCS_2019,parquet,data/2019/events.parquet,68072,
 TCS_2019,csv,data/2019/grades.csv,114,
