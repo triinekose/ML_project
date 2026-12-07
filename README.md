@@ -32,6 +32,16 @@ pip install -r requirements.txt
 Every notebook is run from its own folder (the default in Jupyter and PyCharm), because the paths are relative,
 for example `../data` or `data/`.
 
+## Run everything
+
+```bash
+python run_all.py
+```
+
+Runs all notebooks below in this order, starting from the raw `data/`, and stops at the first error.
+The notebooks themselves are not changed; `python run_all.py --save` also saves the new outputs into them.
+When a new notebook is added, add it to `NOTEBOOKS` in `run_all.py` and to the tables below.
+
 ## Run order
 
 Run the folders in the order **RQ1 → RQ2 → RQ3**, and the notebooks inside a folder **by their number**.
@@ -65,16 +75,17 @@ The three cleaning notebooks are independent of each other and only read the raw
 | `10_logistic_linear_regression`           | `model_data`, results of `05` and `06`                 | `results_logistic_regression`, `results_linear_regression`, predictions                  |
 | `11_logistic_linear_regression_2026_test` | `model_data`                                           | `results_2026_logistic_regression`, `results_2026_linear_regression`, predictions        |
 | `12_random_forest_2026_test`              | `model_data`, results of `06` and `11`                 | `results_2026_random_forest[_regression]`, predictions                                   |
+| `13_homework_grade_correlation`           | `model_data`                                           | Nothing (charts: homework vs final grade by year)                                        |
 
 ### RQ3 — does the model transfer to later years?
 
-| Notebook                 | Reads                                              | Writes to `RQ3/data/`                                                        |
-|--------------------------|----------------------------------------------------|------------------------------------------------------------------------------|
-| `02_data_drift`          | RQ1 students                                       | `drift_table.csv`                                                            |
-| `03_error_analysis`      | Predictions of `06`, `07`, `09`–`12`; `model_data` | `error_shares`, `error_weak_students`, `error_predictions`                   |
-| `04_mitigation`          | `model_data`, results of `06`                      | `results_mitigation[_regression]`, `results_mitigation_2026`, predictions    |
-| `05_midterm`             | `model_data`, raw `grades.csv`                     | `model_data_added_midterm.parquet`                                           |
-| `05_midterm_experiments` | `model_data`, `05_midterm`                         | `results_midterm_validation`, `results_midterm_2026`, predictions, summaries |
+| Notebook                 | Reads                                              | Writes to `RQ3/data/`                                                                                |
+|--------------------------|----------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `02_data_drift`          | RQ1 students                                       | `drift_table.csv`                                                                                    |
+| `03_error_analysis`      | Predictions of `06`, `07`, `09`–`12`; `model_data` | `error_shares`, `error_weak_students`, `error_predictions`                                           |
+| `04_mitigation`          | `model_data`, results of `06`                      | `results_mitigation[_regression]`, `results_mitigation_2026`, predictions                            |
+| `05_midterm`             | `model_data`, raw `grades.csv`                     | `model_data_added_midterm.parquet`                                                                   |
+| `05_midterm_experiments` | `model_data`, `05_midterm`                         | `results_midterm_validation`, `results_midterm_2026`, `results_midterm_rule`, predictions, summaries |
 
 `RQ3/midterm_setup.py` holds the midterm feature sets used by the two `05_midterm` notebooks.
 
