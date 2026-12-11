@@ -76,6 +76,7 @@ The three cleaning notebooks are independent of each other and only read the raw
 | `11_logistic_linear_regression_2026_test` | `model_data`                                           | `results_2026_logistic_regression`, `results_2026_linear_regression`, predictions        |
 | `12_random_forest_2026_test`              | `model_data`, results of `06` and `11`                 | `results_2026_random_forest[_regression]`, predictions                                   |
 | `13_homework_grade_correlation`           | `model_data`                                           | Nothing (charts: homework vs final grade by year)                                        |
+| `14_weekly_cutoffs`                       | `cutoffs.csv`, reruns `02`–`04b`; results of `06`, `10`–`12` | `cutoffs_week_N`, `model_data_week_N`, `results_weekly_cutoffs`, `results_2026_weekly_cutoffs` (N = 4, 8, 12) |
 
 ### RQ3 — does the model transfer to later years?
 
