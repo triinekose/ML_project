@@ -36,6 +36,7 @@ NOTEBOOKS = [
     "RQ2/11_logistic_linear_regression_2026_test",
     "RQ2/12_random_forest_2026_test",
     "RQ2/13_homework_grade_correlation",
+    "RQ2/14_weekly_cutoffs",
     "RQ3/02_data_drift",
     "RQ3/03_error_analysis",
     "RQ3/04_mitigation",
