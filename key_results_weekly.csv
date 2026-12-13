@@ -1,0 +1,9 @@
+﻿model,feature_set,experiment,test_year,week,accuracy,macro_f1
+logistic_regression,activity_homework,walk_forward,2026,4,0.4962,0.4716
+logistic_regression,activity_homework,walk_forward,2026,8,0.4733,0.3802
+logistic_regression,activity_homework,walk_forward,2026,12,0.5267,0.4797
+logistic_regression,activity_homework,walk_forward,2026,final,0.6183,0.5631
+random_forest,activity_homework,walk_forward,2026,4,0.5038,0.4724
+random_forest,activity_homework,walk_forward,2026,8,0.4885,0.4156
+random_forest,activity_homework,walk_forward,2026,12,0.4885,0.4377
+random_forest,activity_homework,walk_forward,2026,final,0.5649,0.4841

@@ -1,0 +1,6 @@
+﻿comparison,model,task,feature_set,experiment,test_year,accuracy,macro_f1,mae
+original_vs_midterm,linear_regression,regression,original (activity_homework),walk_forward,2026,,,11.9305
+original_vs_midterm,linear_regression,regression,midterm_activity_homework,walk_forward,2026,,,7.2514
+original_vs_midterm,random_forest,group,original (activity_homework),walk_forward,2026,0.5649,0.4841,
+original_vs_midterm,random_forest,group,midterm_homework,walk_forward,2026,0.7557,0.7216,
+baseline,midterm_homework_rule,group,midterm_homework,not_applicable,2026,0.7252,0.6854,

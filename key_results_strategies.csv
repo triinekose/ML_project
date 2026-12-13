@@ -1,0 +1,5 @@
+﻿model,task,feature_set,experiment,test_year,accuracy,macro_f1,mae
+random_forest,group,midterm_homework,fixed,2026,0.6870,0.6230,
+random_forest,group,midterm_homework,walk_forward,2026,0.7557,0.7216,
+linear_regression,regression,midterm_activity_homework,fixed,2026,,,7.8449
+linear_regression,regression,midterm_activity_homework,walk_forward,2026,,,7.2514
